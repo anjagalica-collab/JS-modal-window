@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Рота з формами</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<!--    Додаємо стилі Cropper-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css" />
+</head>
+<body>
+<main>
+    <h1 class="text-center ">Реєстрація користувача</h1>
+<!--    беремо з bootstarap (validation) форму реєстрації і редагуємо її під те,що треба-->
+    <div class="container">
+<!--        col-md-8-зменшуєм довжину поля offset-md-2-розміщуємо по центру-->
+        <form class="row g-3 col-md-8 offset-md-2 needs-validation" novalidate>
+<!--            "col-md-6">довжину поля,щоб займала півсторінки від col-md-8-->
+            <div class="col-md-6">
+                <label for="lastName" class="form-label">Прізвище</label>
+                <input type="text"
+                       class="form-control"
+                       id="lastName"
+                       placeholder="Прізвище" required>
+                <div class="invalid-feedback">
+                    Вкажіть прізвище!
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <label for="firstName" class="form-label">Ім'я</label>
+                <input type="text"
+                       class="form-control"
+                       id="firstName"
+                       placeholder="Ім'я" required>
+                <div class="invalid-feedback">
+                    Вкажіть ім'я!
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <label for="e-mail" class="form-label">Пошта</label>
+                <input type="text"
+                       class="form-control"
+                       id="e-mail"
+                       placeholder="Пошта" required>
+                <div class="invalid-feedback">
+                    Вкажіть email!
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <label for="password" class="form-label">Пароль</label>
+                <input type="text"
+                       class="form-control"
+                       id="password"
+                       placeholder="Пароль" required>
+                <div class="invalid-feedback">
+                    Вкажіть пароль!
+                </div>
+            </div>
+
+<!--            Додаємо фото (форма з bootstrap(images)-->
+<!--            Розміщуємо по центру-->
+            <div>
+                <!-- border-radius:50%-робить фото круглим-->
+<!--                клікати і обирати фото пишемо label-->
+<!--                Щоб змінене фото мінялось даємо йому id-->
+                <label class="col-md-12" for="file">
+                    <img src="/images/9187604.png"
+                         id="avatarView"
+                         class=" mx-auto d-block"
+                         role="button"
+                         style="width: 200px;border-radius:50%; "
+                         alt="Фото користувача">
+<!--                    role="button" ризначає елементу зміну курсора на клікання-->
+                    <span role="button" class= "mx-auto text-center d-block fs-4 text-success"
+                       style="width: 200px">
+                        Для вибору фото натисніть на зображення
+                    </span>
+                </label>
+<!--                будуэмо елемент для вибору фотографії-->
+<!--                Щоб запрацював input при кліканні на фото треба в label дописати for="file"- це id інпута-->
+                <input type="file"
+                       id="file"
+                       name="file"
+                       class="d-none"
+                       accept="image/*">
+                <!--"image/*"-формат який дозволено-->
+            </div>
+
+            <div class="col-12">
+                <button class="btn btn-primary" type="submit">Реєстрація користувача</button>
+            </div>
+        </form>
+    </div>
+<!--    Додаємо код модального вікна з bootstrap(modal)-->
+    <!-- Button trigger modal -->
+<!--    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">-->
+<!--        Launch demo modal-->
+<!--    </button>-->
+
+    <!-- Modal -->
+    <div class="modal" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">Редагування фото</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" >
+<!--                    // в середині модального вікна буде фото-->
+<!--                    щоб фото не вилазило за межі модального вікна-->
+                    <style>
+                        /* Обмежуємо тіло модального вікна Bootstrap за висотою */
+                        .modal-body {
+                            max-height: 65vh;
+                            overflow: hidden;
+                            display: flex;
+                            justify-content: center;
+                            align-items: center;
+                            padding: 15px;
+                        }
+                        /* Обмежуємо обгортку, яку створює Cropper.js */
+                        .modal-body .cropper-container {
+                            max-width: 100% !important;
+                            max-height: 100% !important;
+                        }
+                        /* Обмежуємо вихідний тег img, поки кроппер завантажується */
+                        #imgCrop {
+                            max-width: 100%;
+                            max-height: 100%;
+                            display: block;
+                        }
+
+                    </style>
+                    <img src="/images/9187604.png"
+                         id="imgCrop"
+                         class=" mx-auto d-block"
+                         role="button"
+                         style="width: 200px;border-radius:50%; "
+                         alt="Фото користувача">
+                </div>
+
+                <div class="modal-footer">
+                    <button id="rotate-left"
+                            class="btn btn-secondary"
+                            style="width: 200px; height: 40px;">Повернути вліво</button>
+                    <button id="rotate-right"
+                            class="btn btn-secondary"
+                            style="width: 200px; height: 40px;">Повернути вправо</button>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Скасувати</button>
+                    <button type="button" class="btn btn-primary">Зберегти</button>
+                </div>
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+<!--Щоб кнопка натискалась - bootsrap(validation)-->
+<!--додаємо axios сюда-->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/axios@1.18.0/dist/axios.min.js"></script>
+<!--Додаємо бібліотеку Cropper-->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"></script>
+
+<!--підв'язуєм кроппер одразу до avatarView-->
+<script>
+    /*
+    (()=>{//редагування буде відбуватися в середині модального вікна
+        // кропер створюється,але працює невірно
+        //вікно відобразилось, айому вже потрібно редагувати фото
+        //модальне вікно має малюватись пізніше
+        //нам потрібно включати кропер коли вікно вже відобразилось
+        const image = document.getElementById("imgCrop"); //обрізка фото
+        var cropper = null //на початку роботи кропер неактивний.щоб працювало в модалці хоча б дефолтне фото без кропера
+        //     new Cropper(image, {
+        //     aspectRatio: 1/1
+        // });
+        //Шукаю модальне вікно по id
+        const exampleModal = document.getElementById("exampleModal");
+
+    })()
+*/
+</script>
+
+
+<script src="/js/registr.js"></script>
+</body>
+</html>
